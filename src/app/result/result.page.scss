@@ -1,0 +1,112 @@
+.result-wrapper {
+  background: #e1f5fe; // Biru langit sangat muda
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  overflow-y: auto;
+}
+
+.celebration-header {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20px;
+
+  .congrats-banner {
+    background: #a1887f; // Cokelat papan sesuai desain
+    padding: 15px 30px;
+    border-radius: 40px;
+    display: inline-block;
+    border: 4px solid #8d6e63;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    span { color: #ffd54f; font-weight: 900; font-size: 1.2rem; }
+  }
+
+  .cloud-left { position: absolute; left: 0; top: -10px; font-size: 40px; opacity: 0.8; }
+  .cloud-right { position: absolute; right: 0; top: 10px; font-size: 30px; opacity: 0.8; }
+}
+
+.visual-section {
+  text-align: center;
+  margin-bottom: 20px;
+  .trophy-box { font-size: 80px; margin-bottom: 10px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1)); }
+  .characters-row {
+    display: flex; align-items: center; justify-content: center; gap: 15px;
+    font-size: 40px; margin-bottom: 10px;
+    .butterfly { font-size: 25px; }
+  }
+  .stars-row { font-size: 40px; color: #ffd54f; text-shadow: 0 4px 0 #fbc02d; }
+}
+
+.score-circle {
+  width: 160px;
+  height: 160px;
+  background: #b2dfdb; // Hijau telur asin dalam lingkaran
+  border: 8px solid #ffd54f; // Border kuning tebal
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+
+  .score-number { font-size: 3.5rem; font-weight: 900; color: #3a5a81; line-height: 1; }
+  .score-label { font-weight: 800; color: #5d7fa3; font-size: 0.9rem; margin-top: 5px; }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 40px;
+
+  .stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    
+    .stat-val { font-size: 2rem; font-weight: 900; }
+    .stat-lab { font-weight: 700; color: #888; margin-top: 5px; }
+    
+    &.green-text .stat-val { color: #66bb6a; }
+    &.red-text .stat-val { color: #ef5350; }
+  }
+}
+
+.action-btns {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  button {
+    width: 100%;
+    padding: 18px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .btn-play-again {
+    background: #5d9a6e; // Hijau kusam sesuai foto
+    color: white;
+    box-shadow: 0 6px 0 #3e6e4a;
+    &:active { transform: translateY(4px); box-shadow: 0 2px 0 #3e6e4a; }
+  }
+
+  .btn-menu {
+    background: white;
+    color: #3a5a81;
+    box-shadow: 0 6px 0 #ddd;
+    &:active { transform: translateY(4px); box-shadow: 0 2px 0 #ddd; }
+  }
+}

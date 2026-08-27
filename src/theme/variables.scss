@@ -1,0 +1,32 @@
+:root {
+  // Warna Utama (Pastel & Ceria)
+  --ion-color-primary: #55E6C1; // Hijau Toska Pastel (Buah/Hewan)
+  --ion-color-primary-rgb: 85, 230, 193;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #4bcaaa;
+  --ion-color-primary-tint: #66e9c7;
+
+  --ion-color-secondary: #74B9FF; // Biru Langit pastel (Benda)
+  --ion-color-secondary-rgb: 116, 185, 255;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-shade: #66a3e0;
+  --ion-color-secondary-tint: #82c0ff;
+
+  --ion-color-tertiary: #A29BFE; // Ungu pastel (Warna)
+  --ion-color-tertiary-rgb: 162, 155, 254;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-shade: #8f88e0;
+  --ion-color-tertiary-tint: #aba5fe;
+
+  // Warna Card pastel lembut
+  --pastela-pink: #FFD1DC;
+  --pastela-yellow: #FFF9C4;
+  --pastela-green: #C8E6C9;
+  --pastela-blue: #B3E5FC;
+
+  // Latar belakang aplikasi lembut
+  --ion-background-color: #F4F7F6;
+  
+  // Custom shadowSoftFlat
+  --soft-flat-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}

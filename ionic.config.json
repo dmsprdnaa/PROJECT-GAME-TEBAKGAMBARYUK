@@ -1,0 +1,7 @@
+{
+  "name": "TebakGambarYuk",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

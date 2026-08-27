@@ -1,0 +1,160 @@
+$gold: #ffca28;
+$silver: #cfd8dc;
+$bronze: #ffab91;
+$white: #ffffff;
+$text-blue: #5c6bc0;
+
+.main-wrapper {
+  background: linear-gradient(to bottom, #98e1ff, #e0f7ff);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+}
+
+// HEADER
+.header-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 20px 20px;
+  
+  .page-title {
+    color: $white;
+    font-weight: 900;
+    font-size: 1.8rem;
+    margin: 0;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+  }
+
+  .btn-back, .btn-clear {
+    background: rgba($white, 0.4);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 15px;
+    color: $text-blue;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+  }
+}
+
+// PODIUM TOP 3
+.podium-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 40px 10px 20px;
+  margin-bottom: 20px;
+
+  .podium-item {
+    background: rgba($white, 0.7);
+    border-radius: 20px 20px 15px 15px;
+    padding: 15px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    width: 100px;
+    position: relative;
+
+    .avatar-box {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      &.big { font-size: 3.5rem; }
+    }
+
+    .score-badge {
+      background: $text-blue;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      &.gold { background: #fbc02d; font-size: 1.1rem; }
+    }
+
+    .name-label {
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #777;
+      text-transform: uppercase;
+    }
+
+    &.rank-1 {
+      width: 120px;
+      height: 180px;
+      background: $white;
+      z-index: 2;
+      border: 3px solid $gold;
+      .crown { position: absolute; top: -35px; font-size: 2rem; }
+    }
+    &.rank-2 { height: 150px; }
+    &.rank-3 { height: 130px; }
+  }
+}
+
+// LIST CONTAINER
+.list-container {
+  flex: 1;
+  background: rgba($white, 0.5);
+  border-radius: 40px 40px 0 0;
+  padding: 30px 20px;
+  backdrop-filter: blur(10px);
+
+  .rank-item {
+    background: $white;
+    border-radius: 20px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    transition: 0.2s;
+
+    &:active { transform: scale(0.98); }
+
+    .rank-number {
+      font-weight: 900;
+      color: #90a4ae;
+      width: 40px;
+      font-size: 1.1rem;
+    }
+
+    .rank-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      .rank-mode { font-weight: 800; color: $text-blue; font-size: 0.95rem; }
+      .rank-date { font-size: 0.7rem; color: #aaa; }
+    }
+
+    .rank-score {
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #66bb6a;
+    }
+  }
+}
+
+// EMPTY STATE
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  .empty-icon { font-size: 4rem; margin-bottom: 20px; }
+  p { color: $text-blue; font-weight: bold; margin-bottom: 20px; }
+  .btn-play-now {
+    background: #00c853;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #00a042;
+  }
+}

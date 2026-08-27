@@ -1,0 +1,89 @@
+.mode-wrapper {
+  background: #add8e6; // Biru langit sesuai tema
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  padding-top: calc(20px + var(--ion-safe-area-top));
+  position: relative;
+  overflow-y: auto;
+}
+
+.top-nav {
+  display: flex; align-items: center; gap: 15px; margin-bottom: 10px;
+  .back-circle {
+    --background: white; --color: #3a5a81; --border-radius: 15px;
+    height: 50px; width: 50px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .header-box {
+    background: white; flex: 1; border-radius: 15px; padding: 10px 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    h1 { color: #3a5a81; font-weight: 800; font-size: 1.3rem; margin: 0; }
+  }
+}
+
+.info-bubble {
+  background: #ffeb3b; padding: 8px 20px; border-radius: 20px;
+  align-self: center; margin: 10px 0 25px; box-shadow: 0 4px 0 #fbc02d;
+  span { color: #7f6a00; font-weight: 700; font-size: 0.85rem; }
+}
+
+.mode-list {
+  display: flex; flex-direction: column; gap: 15px; z-index: 5;
+}
+
+.mode-card {
+  background: white; border-radius: 25px; padding: 15px;
+  display: flex; align-items: center; position: relative;
+  border: 3px solid transparent; transition: 0.3s;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+
+  &.selected { border-color: #3a5a81; transform: scale(1.02); }
+
+  .icon-box {
+    background: white; width: 80px; height: 80px; border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.05), 0 4px 10px rgba(0,0,0,0.1);
+    .emoji { font-size: 40px; color: #4fc3f7; font-weight: bold; }
+  }
+
+  .text-box {
+    margin-left: 15px;
+    .mode-name { font-weight: 800; font-size: 1.2rem; color: #444; }
+    .mode-desc { font-size: 0.85rem; color: #888; font-weight: 600; }
+  }
+
+  .badge {
+    position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+    padding: 5px 12px; border-radius: 15px; font-size: 0.75rem; font-weight: 800;
+    &.yellow { background: #ffeb3b; color: #7f6a00; }
+    &.pink { background: #f8bbd0; color: #c2185b; }
+    &.blue-light { background: #bbdefb; color: #1976d2; }
+  }
+
+  // Warna Background Kartu sesuai UI
+  &.green { background: #e8f5e9; border: 3px solid #c8e6c9; }
+  &.orange { background: #fff3e0; border: 3px solid #ffe0b2; }
+  &.purple { background: #f3e5f5; border: 3px solid #e1bee7; }
+}
+
+.action-section {
+  margin-top: 30px; z-index: 5;
+  .btn-start {
+    width: 100%; background: #66bb6a; color: white; border: none;
+    padding: 18px; border-radius: 20px; font-size: 1.3rem; font-weight: 800;
+    box-shadow: 0 8px 0 #43a047; cursor: pointer;
+    &:active { transform: translateY(4px); box-shadow: 0 4px 0 #43a047; }
+  }
+}
+
+.garden-decoration {
+  position: fixed; bottom: 0; left: 0; width: 100%; height: 120px; pointer-events: none;
+  .grass-floor { background: #66bb6a; height: 80px; width: 100%; position: absolute; bottom: 0; border-radius: 50px 50px 0 0; }
+  .char-bear { position: absolute; bottom: 30px; left: 40px; font-size: 35px; z-index: 2; }
+  .char-rabbit { position: absolute; bottom: 30px; right: 50px; font-size: 35px; z-index: 2; }
+  .trees {
+    width: 100%; display: flex; justify-content: space-around;
+    .tree { font-size: 50px; margin-top: 20px; }
+  }
+}

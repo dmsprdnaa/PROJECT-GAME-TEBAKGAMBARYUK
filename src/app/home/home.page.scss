@@ -1,0 +1,136 @@
+.home-content {
+  --background: #B2E2F2; // Warna biru langit sesuai desain
+  font-family: 'Quicksand', sans-serif;
+
+  .main-wrapper {
+    position: relative; z-index: 10; display: flex; flex-direction: column;
+    height: 100%; justify-content: flex-start;
+    padding: 20px;
+    padding-top: calc(15px + var(--ion-safe-area-top)); // 🔥 Beri ruang di atas agar turun sedikit
+  }
+
+  // --- REUSABLE NEUMORPH STYLES ---
+  .neumorph {
+    background: #f0f0f0;
+    box-shadow: 10px 10px 20px #98c1ce, -10px -10px 20px #ccf3ff;
+    border-radius: 30px;
+  }
+
+  .neumorph-in {
+    background: #e0e0e0;
+    box-shadow: inset 6px 6px 12px #bebebe, inset -6px -6px 12px #ffffff;
+    border-radius: 15px;
+  }
+
+  .neumorph-circle {
+    background: white;
+    box-shadow: 6px 6px 12px rgba(0,0,0,0.1), -6px -6px 12px rgba(255,255,255,0.8);
+    border-radius: 50%;
+    border: none;
+  }
+
+  // Tombol 3D dengan efek Neumorph
+  [class*="neumorph-green"], [class*="neumorph-orange"] {
+    border: none;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 2px 2px rgba(0,0,0,0.2);
+    transition: 0.1s;
+    &:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.1); }
+  }
+
+  .neumorph-green { background: #2ecc71; border-bottom: 8px solid #27ae60; }
+  .neumorph-orange { background: #FF9F43; border-bottom: 8px solid #e67e22; }
+
+  // 1. HEADER-CARD (KARTU SKOR ATAS)
+  .header-section { margin-top: 15px; margin-bottom: 15px; } 
+  .header-card {
+    padding: 15px; text-align: center;
+    
+    .stats-grid {
+      display: flex; justify-content: space-around; margin-bottom: 15px;
+      .stat-box {
+        display: flex; flex-direction: column; align-items: center;
+        .icon { font-size: 1.5rem; }
+        .val { font-weight: 800; color: #6B46C1; font-size: 1.2rem; }
+        .lab { font-size: 0.7rem; color: #888; font-weight: 700; }
+        .hearts { color: #FF4757; letter-spacing: 2px; }
+      }
+    }
+    .divider { height: 2px; margin: 10px 0; }
+    .high-score-box {
+      p { margin: 0; font-size: 0.9rem; color: #6B46C1; font-weight: 700; }
+      h2 { margin: 5px 0 0; font-size: 2.8rem; color: #FF9F43; font-weight: 800; }
+    }
+  }
+
+  // 2. BODY-SECTION (JUDUL TENGAH)
+  .body-section {
+    text-align: center; margin-top: 5px; // 🔥 Naikkan sedikit lagi
+    .main-title { 
+      font-size: 2.5rem; color: white; font-weight: 900; margin: 0; 
+      text-shadow: 0 4px 0 rgba(0,0,0,0.1);
+      white-space: nowrap; // 🔥 Pastikan satu baris (nyamping)
+    }
+    .sub-title { font-size: 1.5rem; color: #FFD700; font-weight: 800; margin-top: -5px; }
+    
+    .action-buttons {
+      display: flex; flex-direction: column; gap: 15px; margin-top: 25px; padding: 0 20px;
+      button { height: 60px; border-radius: 40px; font-size: 1.3rem; }
+      .btn-leaderboard { font-size: 1.1rem; }
+    }
+  }
+
+  // 3. FOOTER-SECTION (MASKOT & RUMPUT BAWAH)
+  .footer-section {
+    position: relative; height: 160px; margin-top: auto; // 🔥 Paksa tetap di bawah
+    .mascot-container {
+      position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); z-index: 15;
+      .bear-img { width: 120px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1)); }
+    }
+    .grass-base {
+      position: absolute; bottom: -30px; left: -20px; right: -20px; height: 110px; // 🔥 Stretch ke ujung layar
+      background: #55E6C1; border-radius: 40px 40px 0 0; z-index: 11;
+      display: flex; justify-content: center; align-items: flex-end; padding-bottom: 25px;
+      .btn-settings { width: 65px; height: 65px; font-size: 2.2rem; color: #666; }
+    }
+    .tree {
+      position: absolute; width: 45px; height: 70px; background: #27AE60; border-radius: 20px 20px 0 0;
+      &.tree-left { left: 15%; bottom: 30px; }
+      &.tree-right { right: 15%; bottom: 30px; }
+    }
+  }
+
+  // 4. SETTINGS OVERLAY
+  .settings-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center; z-index: 1000;
+
+    .settings-card {
+      width: 85%; padding: 30px 20px; text-align: center;
+      border: 4px solid white;
+
+      .modal-header {
+        display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 25px;
+        ion-icon { font-size: 2rem; color: #6B46C1; }
+        h3 { margin: 0; font-weight: 800; color: #6B46C1; font-size: 1.6rem; }
+      }
+
+      .setting-item {
+        margin-bottom: 20px; text-align: left;
+        label { font-weight: 700; color: #555; display: flex; align-items: center; gap: 8px; margin-left: 10px; }
+        ion-range { --knob-background: #6B46C1; --bar-background-active: #6B46C1; padding-top: 5px; }
+      }
+
+      .btn-done { width: 100%; height: 60px; border-radius: 25px; margin-top: 15px; }
+    }
+  }
+
+  // DEKORASI AWAN
+  .sky-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+    .cloud-1 { position: absolute; width: 150px; height: 50px; background: white; border-radius: 50px; opacity: 0.5; top: 12%; left: -20px; }
+    .cloud-2 { position: absolute; width: 120px; height: 40px; background: white; border-radius: 50px; opacity: 0.3; top: 25%; right: -10px; }
+  }
+}

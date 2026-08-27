@@ -1,0 +1,63 @@
+<ion-content [fullscreen]="true">
+  <div class="category-wrapper">
+    
+    <div class="top-nav">
+      <ion-button (click)="router.navigate(['/home'])" class="back-circle">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+      <div class="header-title">
+        <h1>Pilih Kategori</h1>
+      </div>
+    </div>
+
+    <div class="info-bubble">
+      <span>Ada 5 kategori seru untukmu! ✨</span>
+    </div>
+
+    <div class="bulletin-board">
+      <div class="board-header">
+        <span>📋 Bulletin Board</span>
+      </div>
+
+      <div class="board-content">
+        <div class="grid-2">
+          <div class="cat-item yellow" (click)="selectCategory('Hewan')">
+            <div class="emoji">🐶</div>
+            <div class="name">Hewan</div>
+            <div class="count-tag">10 soal</div>
+          </div>
+          <div class="cat-item pink" (click)="selectCategory('Buah')">
+            <div class="emoji">🍎</div>
+            <div class="name">Buah</div>
+            <div class="count-tag">10 soal</div>
+          </div>
+          <div class="cat-item lightblue" (click)="selectCategory('Kendaraan')">
+            <div class="emoji">🚗</div>
+            <div class="name">Kendaraan</div>
+            <div class="count-tag">10 soal</div>
+          </div>
+          <div class="cat-item purple" (click)="selectCategory('Benda')">
+            <div class="emoji">🪑</div>
+            <div class="name">Benda</div>
+            <div class="count-tag">10 soal</div>
+          </div>
+        </div>
+
+        <div class="cat-item wide cream" (click)="selectCategory('Warna')">
+          <div class="emoji">🎨</div>
+          <div class="name">Warna</div>
+          <div class="count-tag">10 soal</div>
+        </div>
+      </div>
+
+      <div class="board-legs">
+        <div class="leg"></div>
+        <div class="leg"></div>
+      </div>
+      
+      <div class="mini-bear">🎓🐻</div>
+    </div>
+
+    <div class="grass-bg"></div>
+  </div>
+</ion-content>

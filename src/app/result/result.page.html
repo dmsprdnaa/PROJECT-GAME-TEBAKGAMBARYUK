@@ -1,0 +1,54 @@
+<ion-content [fullscreen]="true">
+  <div class="result-wrapper">
+    
+    <div class="celebration-header">
+      <div class="cloud-left">☁️</div>
+      <div class="cloud-right">☁️</div>
+      
+      <div class="congrats-banner">
+        <span>🎉 Congratulations! 🎉</span>
+      </div>
+    </div>
+
+    <div class="visual-section">
+      <div class="trophy-box">🏆</div>
+      <div class="characters-row">
+        <span class="butterfly">🦋</span>
+        <span class="bear">🎓🐻</span>
+        <span class="rabbit">🐰</span>
+        <span class="butterfly">🦋</span>
+      </div>
+      <div class="stars-row">
+        <span>⭐</span>
+        <span>⭐</span>
+        <span>⭐</span>
+      </div>
+    </div>
+
+    <div class="score-circle">
+      <div class="score-number">{{ finalScore }}</div>
+      <div class="score-label">SKOR</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card green-text">
+        <div class="stat-val">{{ totalCorrect }}</div>
+        <div class="stat-lab">Benar ✓</div>
+      </div>
+      <div class="stat-card red-text">
+        <div class="stat-val">{{ totalWrong }}</div>
+        <div class="stat-lab">Salah ✗</div>
+      </div>
+    </div>
+
+    <div class="action-btns">
+      <button class="btn-play-again" (click)="playAgain()">
+        🔄 Main Lagi
+      </button>
+      <button class="btn-menu" (click)="router.navigate(['/home'])">
+        🏠 Kembali ke Menu
+      </button>
+    </div>
+
+  </div>
+</ion-content>

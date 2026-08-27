@@ -1,0 +1,53 @@
+<ion-content [fullscreen]="true">
+  <div class="main-wrapper">
+    
+    <div class="header-section">
+      <button class="btn-back" (click)="back()">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </button>
+      <h1 class="page-title">Papan hasil</h1>
+      <button class="btn-clear" (click)="clearData()" *ngIf="leaderboard.length > 0">
+        <ion-icon name="trash-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="podium-container" *ngIf="leaderboard.length > 0">
+      <div class="podium-item rank-2" *ngIf="leaderboard[1]">
+        <div class="avatar-box">🥈</div>
+        <div class="score-badge">{{ leaderboard[1].score }}</div>
+        <div class="name-label">{{ leaderboard[1].mode || 'Pintar' }}</div>
+      </div>
+
+      <div class="podium-item rank-1" *ngIf="leaderboard[0]">
+        <div class="crown">👑</div>
+        <div class="avatar-box big">🥇</div>
+        <div class="score-badge gold">{{ leaderboard[0].score }}</div>
+        <div class="name-label bold">{{ leaderboard[0].mode || 'Juara' }}</div>
+      </div>
+
+      <div class="podium-item rank-3" *ngIf="leaderboard[2]">
+        <div class="avatar-box">🥉</div>
+        <div class="score-badge">{{ leaderboard[2].score }}</div>
+        <div class="name-label">{{ leaderboard[2].mode || 'Hebat' }}</div>
+      </div>
+    </div>
+
+    <div class="list-container">
+      <div class="empty-state" *ngIf="leaderboard.length === 0">
+        <div class="empty-icon">🏜️</div>
+        <p>Belum ada data juara. Ayo main sekarang!</p>
+        <button class="btn-play-now" (click)="back()">MAIN YUK!</button>
+      </div>
+
+      <div class="rank-item shadow-sm" *ngFor="let item of leaderboard.slice(3); let i = index">
+        <div class="rank-number">#{{ i + 4 }}</div>
+        <div class="rank-info">
+          <span class="rank-mode">{{ item.kategori || 'Semua' }} - {{ item.mode }}</span>
+          <span class="rank-date">{{ item.tanggal | date:'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="rank-score">{{ item.score }}</div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

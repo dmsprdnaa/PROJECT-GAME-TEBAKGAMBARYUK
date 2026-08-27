@@ -1,0 +1,71 @@
+.splash-container {
+  // Gradasi sesuai gambar: Biru ke Ungu
+  background: linear-gradient(180deg, #2196f3 0%, #7c4dff 50%, #ba68c8 100%);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.content-center {
+  text-align: center;
+  z-index: 10;
+}
+
+.logo-circle {
+  background: white;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  
+  .sparkle-icon {
+    font-size: 80px;
+    // Warna kuning emas untuk icon bintang
+    color: #ffc107; 
+  }
+}
+
+.title-wrapper {
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  .text-white { color: white; }
+  .text-yellow { 
+    color: #ffeb3b; 
+    margin-top: -5px;
+  }
+}
+
+.loading-section {
+  margin-top: 40px;
+  p {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+}
+
+// Dekorasi Bintang Melayang
+.star {
+  position: absolute;
+  color: #ffeb3b;
+  opacity: 0.6;
+  filter: blur(0.5px);
+}
+.s1 { top: 10%; left: 20%; font-size: 15px; }
+.s2 { top: 5%; right: 15%; font-size: 20px; }
+.s3 { bottom: 20%; left: 10%; font-size: 18px; }
+.s4 { bottom: 10%; right: 25%; font-size: 12px; }
+.s5 { top: 40%; left: 5%; font-size: 22px; }

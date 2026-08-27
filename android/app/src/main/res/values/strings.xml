@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TebakGambarYuk</string>
+    <string name="title_activity_main">TebakGambarYuk</string>
+    <string name="package_name">com.TebakGambarYuk</string>
+    <string name="custom_url_scheme">com.TebakGambarYuk</string>
+</resources>

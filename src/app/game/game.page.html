@@ -1,0 +1,88 @@
+<ion-content [fullscreen]="true" class="game-content">
+  <div class="sky-bg">
+    <div class="cloud cloud-1"></div>
+  </div>
+
+  <div class="main-wrapper" *ngIf="!loading && currentSoal">
+    <div class="game-header">
+      <button class="btn-back neumorph" (click)="backToMenu()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      
+      <div class="mode-indicator neumorph-in">{{ mode }}</div>
+
+      <div class="stats-pill neumorph" (click)="goToRanking()" style="cursor: pointer;">
+        <span class="stat-icon">❤️ {{ lives }}</span>
+        <span class="stat-icon">⭐ {{ score }}</span>
+      </div>
+    </div>
+
+    <div class="play-zone neumorph">
+      
+      <div class="visual-container">
+        <span class="main-emoji">{{ currentSoal.emoji }}</span>
+      </div>
+
+      <div *ngIf="mode === 'Quiz'" class="mode-container quiz-ui">
+        <p class="instruction">Pilih jawaban yang benar!</p>
+        <div class="options-grid">
+          <button *ngFor="let opt of currentSoal.pilihanRandom || currentSoal.pilihan" 
+                  [class.selected]="selectedJawaban === opt"
+                  (click)="pilihJawaban(opt)"
+                  class="btn-option neumorph">
+            <span class="bullet"></span> {{ opt }}
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="mode === 'Susun Huruf'" class="mode-container arrange-ui">
+        <div class="slots-row">
+          <div class="slot neumorph-in" *ngFor="let char of userJawaban; let i = index" (click)="hapusHuruf(i)">
+            {{ char }}
+          </div>
+          <div class="slot empty neumorph-in" *ngFor="let s of getSlotKosong()"></div>
+        </div>
+
+        <div class="letters-pool">
+          <button *ngFor="let h of hurufAcak; let i = index" 
+                  [disabled]="h.used"
+                  [style.background]="getWarna(i)"
+                  (click)="pilihHuruf(i)"
+                  class="btn-letter">
+            {{ h.val }}
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="mode === 'Belajar'" class="mode-container learn-ui">
+        <h1 class="answer-text">{{ currentSoal.jawaban }}</h1>
+        <div class="fact-box neumorph-in">
+          <span class="label">TAHUKAH KAMU?</span>
+          <p>{{ currentSoal.fakta || 'Ini adalah objek yang sangat menarik!' }}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-controls">
+      <button class="btn-audio neumorph" (click)="playAudioSoal()">
+        <ion-icon name="volume-high"></ion-icon>
+      </button>
+
+      <div class="action-buttons">
+        <button *ngIf="mode === 'Quiz'" class="btn-main-action btn-green" (click)="submitJawaban()">
+          CEK JAWABAN
+        </button>
+        
+        <button *ngIf="mode === 'Susun Huruf'" class="btn-main-action btn-green" (click)="cekJawabanHuruf()">
+          PERIKSA
+        </button>
+
+        <div *ngIf="mode === 'Belajar'" class="nav-learn">
+          <button class="btn-nav neumorph" (click)="prevSoal()"><ion-icon name="chevron-back"></ion-icon></button>
+          <button class="btn-nav neumorph" (click)="nextSoal()"><ion-icon name="chevron-forward"></ion-icon></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

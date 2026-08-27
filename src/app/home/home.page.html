@@ -1,0 +1,90 @@
+<ion-content [fullscreen]="true" class="home-content">
+  <div class="sky-bg">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+  </div>
+
+  <div class="main-wrapper">
+    <div class="header-section">
+      <div class="header-card neumorph">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="icon">⭐</span>
+            <span class="val">Lv {{ level }}</span>
+            <span class="lab">LEVEL</span>
+          </div>
+          <div class="stat-box">
+            <span class="icon">🏆</span>
+            <span class="val">{{ totalPoin }}</span>
+            <span class="lab">POIN</span>
+          </div>
+          <div class="stat-box">
+            <div class="hearts">❤️❤️❤️</div>
+            <span class="lab">NYAWA</span>
+          </div>
+        </div>
+        <div class="divider neumorph-in"></div>
+        <div class="high-score-box">
+          <p>Skor Tertinggi</p>
+          <h2>{{ highScore }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="body-section">
+      <div class="title-group">
+        <h1 class="main-title">Tebak Gambar</h1>
+        <h2 class="sub-title">Pintar! ✨</h2>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-play neumorph-green" (click)="startGame()">
+          <ion-icon name="play-sharp"></ion-icon> MAIN YUK!
+        </button>
+        <button class="btn-leaderboard neumorph-orange" (click)="goToRanking()">Papan Peringkat</button>
+      </div>
+    </div>
+
+    <div class="footer-section">
+      <div class="mascot-container">
+        <img src="assets/images/bear_mascot.png" class="bear-img" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2353/2353761.png'">
+      </div>
+      
+      <div class="grass-base">
+        <div class="tree tree-left"></div>
+        <div class="tree tree-right"></div>
+        
+        <button class="btn-settings neumorph-circle" (click)="toggleSettings()">
+          <ion-icon [name]="isSettingsOpen ? 'close' : 'settings-sharp'"></ion-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-overlay" *ngIf="isSettingsOpen" (click)="toggleSettings()">
+    <div class="settings-card neumorph" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <ion-icon name="options-outline"></ion-icon>
+        <h3>Pengaturan</h3>
+      </div>
+      
+      <div class="setting-item">
+        <label><ion-icon name="musical-notes"></ion-icon> Musik Latar (BGM)</label>
+        <ion-range min="0" max="1" step="0.1" [(ngModel)]="musicVol" (ionInput)="updateAudio($event, 'music')">
+          <ion-icon slot="start" size="small" name="volume-mute"></ion-icon>
+          <ion-icon slot="end" name="volume-high"></ion-icon>
+        </ion-range>
+      </div>
+
+      <div class="setting-item">
+        <label><ion-icon name="volume-medium"></ion-icon> Efek Suara (SFX)</label>
+        <ion-range min="0" max="1" step="0.1" [(ngModel)]="sfxVol" (ionInput)="updateAudio($event, 'sfx')">
+          <ion-icon slot="start" size="small" name="volume-off"></ion-icon>
+          <ion-icon slot="end" name="volume-up"></ion-icon>
+        </ion-range>
+      </div>
+
+      <button class="btn-done neumorph-green" (click)="toggleSettings()">OKE!</button>
+    </div>
+  </div>
+</ion-content>

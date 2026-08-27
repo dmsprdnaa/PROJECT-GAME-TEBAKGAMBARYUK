@@ -1,0 +1,71 @@
+<ion-content [fullscreen]="true">
+  <div class="mode-wrapper">
+    
+    <div class="top-nav">
+      <ion-button (click)="router.navigate(['/kategori'])" class="back-circle">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+      <div class="header-box">
+        <h1>Pilih Mode</h1>
+      </div>
+    </div>
+
+    <div class="info-bubble">
+      <span>Mau belajar cara apa hari ini? 🤔</span>
+    </div>
+
+    <div class="mode-list">
+      
+      <div class="mode-card green" [class.selected]="selectedMode === 'Quiz'" (click)="selectMode('Quiz')">
+        <div class="icon-box">
+          <span class="emoji">🧩</span>
+        </div>
+        <div class="text-box">
+          <div class="mode-name">Quiz</div>
+          <div class="mode-desc">Pilih jawaban yang benar</div>
+        </div>
+   
+      </div>
+
+      <div class="mode-card orange" [class.selected]="selectedMode === 'Susun Huruf'" (click)="selectMode('Susun Huruf')">
+        <div class="icon-box">
+          <span class="emoji">abc</span>
+        </div>
+        <div class="text-box">
+          <div class="mode-name">Susun Huruf</div>
+          <div class="mode-desc">Rangkai huruf jadi kata</div>
+        </div>
+       
+      </div>
+
+      <div class="mode-card purple" [class.selected]="selectedMode === 'Belajar'" (click)="selectMode('Belajar')">
+        <div class="icon-box">
+          <span class="emoji">📚</span>
+        </div>
+        <div class="text-box">
+          <div class="mode-name">Belajar</div>
+          <div class="mode-desc">Kenali gambar & namanya</div>
+        </div>
+    
+      </div>
+
+    </div>
+
+    <div class="action-section">
+      <button class="btn-start" (click)="goToGame()">
+        ✨ Mulai Sekarang!
+      </button>
+    </div>
+
+    <div class="garden-decoration">
+      <div class="grass-floor"></div>
+      <div class="char-bear">🎓🐻</div>
+      <div class="char-rabbit">🐰</div>
+      <div class="trees">
+        <div class="tree">🌳</div>
+        <div class="tree">🌳</div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>
